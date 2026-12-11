@@ -2,7 +2,7 @@
   "id": "kiro-cli",
   "name": "Kiro",
   "description": "Run Kiro CLI models in OpenClaw with native Kiro login and OpenClaw tools only.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cliBackends": ["kiro"],
   "providers": ["kiro"],
   "syntheticAuthRefs": ["kiro"],

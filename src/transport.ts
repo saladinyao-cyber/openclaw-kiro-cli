@@ -29,7 +29,7 @@ export interface ExecContext {
   command: string;
   argv0?: string;
   cwd: string;
-  args: string[];
+  args: readonly string[];
   env: Env;
   modelId: string;
   prompt: string;
@@ -38,7 +38,7 @@ export interface ExecContext {
   useResume?: boolean;
   sessionId?: string;
   executionMode?: string;
-  toolAvailability?: { native?: unknown[]; openClaw?: unknown[] };
+  toolAvailability?: { native: readonly string[]; openClaw: readonly string[] };
   abortSignal?: AbortSignal;
   assertCurrent?: () => void;
 }

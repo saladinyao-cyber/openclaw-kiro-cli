@@ -7,7 +7,8 @@ Models: `kiro/claude-opus-5-5`, `kiro/claude-sonnet-5-5`, `kiro/claude-haiku-5-5
 ## How it works
 
 - Every turn starts `kiro-cli acp --agent-engine v3` and talks to it over ACP (JSON-RPC on stdio).
-- Before the prompt is sent, the plugin opens or resumes the Kiro session, selects the restricted `openclaw` agent and the requested model, and checks that Kiro reports both. It waits for the OpenClaw MCP tool bridge to connect, then sets the reasoning effort. If any check fails, the prompt is not sent.
+- In ordinary local turns, OpenClaw can provide `ls`, `read`, `write`, `edit`, `apply_patch`, `exec`, and `process` through its MCP bridge. Restricted turns still get only the tools the host grants for that turn.
+- Before sending the prompt, the plugin opens or resumes the Kiro session, verifies the restricted `openclaw` agent and requested model, and waits for the MCP bridge if tools were granted. If verification or connection fails, the prompt is not sent. The plugin then attempts to set the reasoning effort.
 - Each OpenClaw conversation gets its own private Kiro working directory (mode `0700`) under `~/.openclaw/kiro-cli/`. Follow-up turns resume the same Kiro session with `session/load`.
 
 ## Requirements
@@ -128,6 +129,7 @@ MIT
 这个 OpenClaw 插件把 Kiro 的 Claude 模型（Opus、Sonnet、Haiku 5.5）加进 OpenClaw 的模型选单。每轮用本机 `kiro-cli` 和你自己的 Kiro 登录运行；Kiro 自带工具全部禁用，模型只能用 OpenClaw 本轮授予的工具。
 
 - 安装与配置见上文 Install、Configuration。
+- 普通本地对话可通过 OpenClaw 的工具桥调用文件和命令工具；受限回合仍只能使用 OpenClaw 当轮允许的工具。
 - 部分网络出口下 Kiro 看不到 Claude 模型（`kiro-cli chat --list-models` 里没有 Claude）。这时给插件配置 `proxy`，只让 Kiro 子进程走代理。
 - OpenClaw 里选的思考档位每轮都会设成 Kiro 的推理档位，对应关系见上文表格。
 - 费用：Kiro 按 credits 扣套餐额度，OpenClaw 显示 0 只是没有统计。

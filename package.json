@@ -1,6 +1,6 @@
 {
   "name": "openclaw-kiro-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Use Kiro CLI (native Kiro login) as an OpenClaw model backend over ACP, with OpenClaw tools only.",
   "license": "MIT",
   "type": "module",

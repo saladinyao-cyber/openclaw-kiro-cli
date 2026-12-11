@@ -38,6 +38,19 @@ test('matches registration, native login, lifecycle and three native aliases', a
   assert.ok(ready.toolAvailabilityEnforced && typeof ready.execute === 'function');
 });
 
+test('ordinary turns declare OpenClaw coding tools; capped turns preserve the exact argv', () => {
+  const backend = buildBackend();
+  assert.equal(backend.nativeToolMode, 'selectable');
+  assert.equal(backend.toolAvailabilityEnforcement, 'execution-args');
+  assert.deepEqual(backend.hostOwnedTools, ['ls', 'read', 'write', 'edit', 'apply_patch', 'exec', 'process']);
+  const baseArgs = Object.freeze([...backend.config.args, ...projectionArgs]);
+  const args = backend.resolveExecutionArgs({ baseArgs, toolAvailability: { native: [], openClaw: ['read'] } });
+  assert.deepEqual(args, baseArgs);
+  assert.notEqual(args, baseArgs);
+  assert.deepEqual(backend.resolveExecutionArgs({ baseArgs }), baseArgs);
+  assert.throws(() => backend.resolveExecutionArgs({ baseArgs, toolAvailability: { native: ['shell'], openClaw: [] } }), /native action tools/);
+});
+
 test('strict host bridge; no foreign endpoints, alternate server, literal header or missing grant', () => {
   const bridge = readOpenClawBridge(projectionArgs, fakeEnv, true);
   assert.equal(bridge.url, 'http://127.0.0.1:31812/mcp');
@@ -143,9 +156,10 @@ test('error in preflight never starts inference', async () => withState(async (t
   const mock = join(temp, 'not-kiro');
   await writeFile(mock, '#!/bin/sh\nprintf "unexpected launch" > "$0.ran"\n', { mode: 0o700 });
   const ready = await buildBackend({ command: mock, stateRoot: temp }).prepareExecution({});
-  const exec = ready.execute({ command: mock, cwd: temp, args: projectionArgs, env: fakeEnv, modelId: model,
-    systemPrompt: 'test', prompt: 'must not dispatch', useResume: true, sessionId: sid });
-  await assert.rejects(exec.next(), /No Kiro binding/);
+  const context = { command: mock, cwd: temp, args: projectionArgs, env: fakeEnv, modelId: model,
+    systemPrompt: 'test', prompt: 'must not dispatch', useResume: true, sessionId: sid };
+  await assert.rejects(ready.execute({ ...context, toolAvailability: { native: ['shell'], openClaw: [] } }).next(), /native action tools/);
+  await assert.rejects(ready.execute(context).next(), /No Kiro binding/);
   await assert.rejects(stat(`${mock}.ran`), (error) => error.code === 'ENOENT');
 }));
 
