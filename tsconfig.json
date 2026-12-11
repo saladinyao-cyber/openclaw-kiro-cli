@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2024"],
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noImplicitReturns": true,
+    "declaration": false,
+    "sourceMap": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "skipLibCheck": true,
+    "paths": {
+      "openclaw/plugin-sdk/*": ["./types/openclaw-sdk/*.d.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "types/**/*.d.ts"]
+}

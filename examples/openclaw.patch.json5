@@ -1,0 +1,41 @@
+// Apply with:
+//   openclaw config patch --file examples/openclaw.patch.json5 --dry-run
+//   openclaw config patch --file examples/openclaw.patch.json5
+{
+  plugins: {
+    entries: {
+      "kiro-cli": {
+        enabled: true,
+        // config: { proxy: "http://127.0.0.1:8080" },  // only if Kiro needs a proxy on your network
+      },
+    },
+  },
+  models: {
+    providers: {
+      kiro: {
+        // Placeholder only: requests never go to this URL. Turns run through kiro-cli.
+        baseUrl: "http://127.0.0.1:1",
+        api: "anthropic-messages",
+        agentRuntime: { id: "kiro" },
+        models: [
+          { id: "claude-opus-5-5", name: "Claude Opus 5.5 (Kiro)", input: ["text", "image"], reasoning: true,
+            cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, contextWindow: 1000000 },
+          { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5 (Kiro)", input: ["text", "image"], reasoning: true,
+            cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, contextWindow: 1000000 },
+          { id: "claude-haiku-5-5", name: "Claude Haiku 5.5 (Kiro)", input: ["text", "image"], reasoning: true,
+            cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, contextWindow: 1000000 },
+        ],
+      },
+    },
+  },
+  // Optional: a default thinking level per model (you can still change it per chat).
+  agents: {
+    defaults: {
+      models: {
+        "kiro/claude-opus-5-5": { params: { thinking: "medium" } },
+        "kiro/claude-sonnet-5-5": { params: { thinking: "medium" } },
+        "kiro/claude-haiku-5-5": { params: { thinking: "medium" } },
+      },
+    },
+  },
+}

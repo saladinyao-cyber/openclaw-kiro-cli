@@ -1,0 +1,30 @@
+{
+  "id": "kiro-cli",
+  "name": "Kiro",
+  "description": "Run Kiro CLI models in OpenClaw with native Kiro login and OpenClaw tools only.",
+  "version": "0.1.0",
+  "cliBackends": ["kiro"],
+  "providers": ["kiro"],
+  "syntheticAuthRefs": ["kiro"],
+  "setup": { "cliBackends": ["kiro"] },
+  "activation": { "onStartup": true },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "proxy": {
+        "type": "string",
+        "description": "Optional proxy URL for the Kiro subprocess only, e.g. http://127.0.0.1:8080. Leave unset to connect directly.",
+        "pattern": "^(https?|socks5h?)://"
+      },
+      "command": {
+        "type": "string",
+        "description": "Absolute path to kiro-cli. Defaults to ~/.local/bin/kiro-cli."
+      },
+      "stateDir": {
+        "type": "string",
+        "description": "Absolute path of the private state root. Defaults to ~/.openclaw/kiro-cli."
+      }
+    }
+  }
+}

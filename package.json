@@ -1,0 +1,85 @@
+{
+  "name": "openclaw-kiro-cli",
+  "version": "0.1.0",
+  "description": "Use Kiro CLI (native Kiro login) as an OpenClaw model backend over ACP, with OpenClaw tools only.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saladinyao-cyber/openclaw-kiro-cli.git"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "kiro",
+    "kiro-cli",
+    "acp",
+    "claude"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "lint:openclaw": "openclaw plugins lint --root .",
+    "validate": "npm run build && clawhub package validate . --out .clawhub-validation"
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "openclaw": ">=2026.12.4"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "clawhub": "latest",
+    "typescript": "7.0.2"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.4"
+    },
+    "build": {
+      "openclawVersion": "2026.12.4"
+    },
+    "install": {
+      "clawhubSpec": "clawhub:openclaw-kiro-cli",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.4"
+    },
+    "release": {
+      "publishToClawHub": true
+    }
+  },
+  "pluginInspector": {
+    "version": 1,
+    "plugin": {
+      "id": "kiro-cli",
+      "priority": "high",
+      "seams": [
+        "plugin-runtime"
+      ],
+      "sourceRoot": ".",
+      "expect": {
+        "registrations": [
+          "registerCliBackend",
+          "registerProvider"
+        ]
+      }
+    }
+  }
+}
